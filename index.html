@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenGrow Farms | Smart Crop Guidance</title>
+    <meta
+      name="description"
+      content="GreenGrow Farms helps Indian farmers choose the best crops with AI-based guidance for soil, weather, and market conditions."
+    />
+    <meta name="theme-color" content="#2f7d4f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#2f7d4f',
+              secondary: '#7a4b2f',
+              accent: '#4bb3d3',
+              cream: '#f7f4eb',
+              muted: '#5f6b6d'
+            },
+            boxShadow: {
+              soft: '0 12px 40px rgba(47, 125, 79, 0.15)'
+            }
+          }
+        }
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+      :root {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: 'Poppins', sans-serif;
+      }
+      .fade-in {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: all 0.7s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body class="bg-white text-slate-800">
+    <header class="sticky top-0 z-50 border-b border-emerald-100/80 bg-white/90 backdrop-blur">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <a href="#home" class="flex items-center gap-3 text-lg font-semibold text-primary">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-xl">
+            <i class="fa-solid fa-seedling"></i>
+          </span>
+          GreenGrow Farms
+        </a>
+        <div class="hidden items-center gap-6 md:flex">
+          <a href="#how-it-works" class="text-sm font-medium text-slate-700 hover:text-primary">How It Works</a>
+          <a href="#recommendations" class="text-sm font-medium text-slate-700 hover:text-primary">Recommendations</a>
+          <a href="#alerts" class="text-sm font-medium text-slate-700 hover:text-primary">Alerts</a>
+          <a href="#resources" class="text-sm font-medium text-slate-700 hover:text-primary">Resources</a>
+          <a href="#contact" class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700">Contact</a>
+          <div class="relative">
+            <select id="language-switcher" class="rounded-full border border-slate-200 bg-white px-3 py-2 text-sm outline-none">
+              <option value="en">🇬🇧 English</option>
+              <option value="hi">🇮🇳 हिन्दी</option>
+              <option value="te">🇮🇳 తెలుగు</option>
+            </select>
+          </div>
+        </div>
+        <button class="rounded-full border border-slate-200 p-2 text-primary md:hidden" aria-label="Open navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-24">
+        <div class="fade-in visible flex flex-col justify-center">
+          <span class="mb-4 inline-flex w-fit items-center rounded-full bg-emerald-100 px-3 py-1 text-sm font-medium text-primary">
+            <i class="fa-solid fa-sparkles mr-2"></i>
+            <span data-i18n="badge">AI-powered crop planning for modern farmers</span>
+          </span>
+          <h1 class="text-4xl font-bold leading-tight text-slate-900 sm:text-5xl lg:text-6xl" data-i18n="heroTitle">Plant Smarter. Earn More.</h1>
+          <p class="mt-5 max-w-2xl text-lg text-slate-600" data-i18n="heroText">Get personalized crop recommendations based on your soil type, weather, and market prices.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#contact" class="rounded-full bg-primary px-6 py-3 text-center font-semibold text-white shadow-soft transition hover:-translate-y-1 hover:bg-emerald-700" data-i18n="ctaPrimary">Get My Crop Plan</a>
+            <a href="#recommendations" class="rounded-full border border-slate-200 px-6 py-3 text-center font-semibold text-slate-700 transition hover:border-primary hover:text-primary" data-i18n="ctaSecondary">View Seasonal Crops</a>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-4 text-sm text-slate-600">
+            <div class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-primary"></i><span data-i18n="trust1">Simple guidance</span></div>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-primary"></i><span data-i18n="trust2">Local weather ready</span></div>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-primary"></i><span data-i18n="trust3">Market-aware advice</span></div>
+          </div>
+        </div>
+        <div class="fade-in visible">
+          <div class="rounded-[2rem] bg-gradient-to-br from-emerald-100 via-white to-sky-100 p-4 shadow-soft">
+            <img
+              src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=80"
+              alt="Farmer standing in a green field"
+              class="h-[420px] w-full rounded-[1.5rem] object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="bg-cream/60 py-16 sm:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-3xl text-center">
+            <p class="text-sm font-semibold uppercase tracking-[0.3em] text-primary" data-i18n="howLabel">How It Works</p>
+            <h2 class="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="howTitle">Three simple steps to better farming</h2>
+            <p class="mt-4 text-lg text-slate-600" data-i18n="howText">Our recommendations are designed to be practical, easy to follow, and useful for real farm decisions.</p>
+          </div>
+          <div class="mt-10 grid gap-6 lg:grid-cols-3">
+            <div class="fade-in rounded-3xl border border-emerald-100 bg-white p-8 shadow-sm">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-2xl text-primary"><i class="fa-solid fa-location-dot"></i></div>
+              <h3 class="mt-6 text-xl font-semibold text-slate-900" data-i18n="step1Title">Enter Your Location & Soil Type</h3>
+              <p class="mt-3 text-slate-600" data-i18n="step1Text">Share your area and soil profile so the system can suggest the right crop choices.</p>
+            </div>
+            <div class="fade-in rounded-3xl border border-emerald-100 bg-white p-8 shadow-sm">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-100 text-2xl text-accent"><i class="fa-solid fa-robot"></i></div>
+              <h3 class="mt-6 text-xl font-semibold text-slate-900" data-i18n="step2Title">Get AI Crop Suggestions</h3>
+              <p class="mt-3 text-slate-600" data-i18n="step2Text">Receive crop options that fit the season, rainfall, and market demand.</p>
+            </div>
+            <div class="fade-in rounded-3xl border border-emerald-100 bg-white p-8 shadow-sm">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-2xl text-secondary"><i class="fa-solid fa-seedling"></i></div>
+              <h3 class="mt-6 text-xl font-semibold text-slate-900" data-i18n="step3Title">Plant at the Right Time</h3>
+              <p class="mt-3 text-slate-600" data-i18n="step3Text">Use timely advice to improve yield, lower risk, and plan better.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="recommendations" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.3em] text-primary" data-i18n="cropLabel">Seasonal Crop Recommendations</p>
+            <h2 class="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="cropTitle">Best crops for this season</h2>
+          </div>
+          <a href="#contact" class="text-sm font-semibold text-primary hover:underline" data-i18n="cropLink">Need help choosing?</a>
+        </div>
+        <div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <article class="fade-in overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80" alt="Rice field" class="h-44 w-full object-cover" />
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-slate-900">Rice</h3>
+              <p class="mt-2 text-sm text-slate-600" data-i18n="riceDetails">Best planting month: June • Water: High • Profit: High</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-600">
+                <li><i class="fa-solid fa-droplet mr-2 text-primary"></i><span data-i18n="riceWater">Water requirement: High</span></li>
+                <li><i class="fa-solid fa-dollar-sign mr-2 text-primary"></i><span data-i18n="riceProfit">Expected profit: Strong market demand</span></li>
+                <li><i class="fa-solid fa-mountain mr-2 text-primary"></i><span data-i18n="riceSoil">Suitable soil: Clay loam</span></li>
+              </ul>
+              <a href="#contact" class="mt-6 inline-flex rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700" data-i18n="learnMore">Learn More</a>
+            </div>
+          </article>
+          <article class="fade-in overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80" alt="Wheat field" class="h-44 w-full object-cover" />
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-slate-900">Wheat</h3>
+              <p class="mt-2 text-sm text-slate-600" data-i18n="wheatDetails">Best planting month: November • Water: Moderate • Profit: Stable</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-600">
+                <li><i class="fa-solid fa-droplet mr-2 text-primary"></i><span data-i18n="wheatWater">Water requirement: Moderate</span></li>
+                <li><i class="fa-solid fa-dollar-sign mr-2 text-primary"></i><span data-i18n="wheatProfit">Expected profit: Consistent market value</span></li>
+                <li><i class="fa-solid fa-mountain mr-2 text-primary"></i><span data-i18n="wheatSoil">Suitable soil: Loamy soil</span></li>
+              </ul>
+              <a href="#contact" class="mt-6 inline-flex rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700" data-i18n="learnMore">Learn More</a>
+            </div>
+          </article>
+          <article class="fade-in overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80" alt="Maize field" class="h-44 w-full object-cover" />
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-slate-900">Maize</h3>
+              <p class="mt-2 text-sm text-slate-600" data-i18n="maizeDetails">Best planting month: July • Water: Moderate • Profit: Good</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-600">
+                <li><i class="fa-solid fa-droplet mr-2 text-primary"></i><span data-i18n="maizeWater">Water requirement: Moderate</span></li>
+                <li><i class="fa-solid fa-dollar-sign mr-2 text-primary"></i><span data-i18n="maizeProfit">Expected profit: High demand in feed markets</span></li>
+                <li><i class="fa-solid fa-mountain mr-2 text-primary"></i><span data-i18n="maizeSoil">Suitable soil: Well-drained loam</span></li>
+              </ul>
+              <a href="#contact" class="mt-6 inline-flex rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700" data-i18n="learnMore">Learn More</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="alerts" class="bg-slate-50 py-16 sm:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="text-center">
+            <p class="text-sm font-semibold uppercase tracking-[0.3em] text-primary" data-i18n="alertsLabel">Weather & Market Alerts</p>
+            <h2 class="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="alertsTitle">Live updates for better farm decisions</h2>
+          </div>
+          <div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            <div class="fade-in rounded-3xl bg-white p-6 shadow-sm">
+              <div class="text-accent"><i class="fa-solid fa-cloud-rain text-2xl"></i></div>
+              <h3 class="mt-4 text-lg font-semibold text-slate-900" data-i18n="alertRain">Upcoming rainfall alerts</h3>
+              <p class="mt-2 text-sm text-slate-600" data-i18n="alertRainText">Heavy rain expected in 2 days. Prepare irrigation and drainage.</p>
+            </div>
+            <div class="fade-in rounded-3xl bg-white p-6 shadow-sm">
+              <div class="text-orange-500"><i class="fa-solid fa-bug text-2xl"></i></div>
+              <h3 class="mt-4 text-lg font-semibold text-slate-900" data-i18n="alertPest">Pest warnings</h3>
+              <p class="mt-2 text-sm text-slate-600" data-i18n="alertPestText">Watch for leaf caterpillars in the next week.</p>
+            </div>
+            <div class="fade-in rounded-3xl bg-white p-6 shadow-sm">
+              <div class="text-emerald-600"><i class="fa-solid fa-arrow-trend-up text-2xl"></i></div>
+              <h3 class="mt-4 text-lg font-semibold text-slate-900" data-i18n="alertPrices">Current market prices</h3>
+              <p class="mt-2 text-sm text-slate-600" data-i18n="alertPricesText">Rice prices are trending up this week.</p>
+            </div>
+            <div class="fade-in rounded-3xl bg-white p-6 shadow-sm">
+              <div class="text-sky-600"><i class="fa-solid fa-temperature-high text-2xl"></i></div>
+              <h3 class="mt-4 text-lg font-semibold text-slate-900" data-i18n="alertTemp">Temperature forecast</h3>
+              <p class="mt-2 text-sm text-slate-600" data-i18n="alertTempText">Warm mornings with mild evenings for the week.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div class="text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.3em] text-primary" data-i18n="storiesLabel">Success Stories</p>
+          <h2 class="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="storiesTitle">Farmers growing with confidence</h2>
+        </div>
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
+          <article class="fade-in flex flex-col gap-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:flex-row">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=80" alt="Farmer portrait" class="h-32 w-32 rounded-2xl object-cover" />
+            <div>
+              <div class="flex items-center gap-1 text-yellow-400"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="mt-3 text-slate-600" data-i18n="story1">“GreenGrow Farms helped me choose the right crop. My harvest increased by 30%, and I earned more profit.”</p>
+              <h3 class="mt-4 font-semibold text-slate-900">Ravi Kumar</h3>
+              <p class="text-sm text-slate-500" data-i18n="story1Location">Kurnool, Andhra Pradesh</p>
+            </div>
+          </article>
+          <article class="fade-in flex flex-col gap-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:flex-row">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=700&q=80" alt="Farmer portrait" class="h-32 w-32 rounded-2xl object-cover" />
+            <div>
+              <div class="flex items-center gap-1 text-yellow-400"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="mt-3 text-slate-600" data-i18n="story2">“The recommendations were simple and clear. I planted the right crop at the right time.”</p>
+              <h3 class="mt-4 font-semibold text-slate-900">Suma Reddy</h3>
+              <p class="text-sm text-slate-500" data-i18n="story2Location">Warangal, Telangana</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="ai-assistant" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.3em] text-primary" data-i18n="aiLabel">AI Crop Assistant</p>
+            <h2 class="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="aiTitle">Ask GreenGrow AI</h2>
+            <p class="mt-4 max-w-2xl text-lg text-slate-600" data-i18n="aiText">Describe your farm conditions and get practical crop guidance in seconds.</p>
+
+            <form id="ai-form" class="mt-6 rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+              <label class="mb-2 block text-sm font-semibold text-slate-700" for="ai-question" data-i18n="aiQuestionLabel">What would you like to ask?</label>
+              <textarea id="ai-question" rows="3" class="w-full rounded-2xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700 outline-none focus:border-primary" data-i18n-placeholder="aiQuestionPlaceholder" placeholder="Which crop should I plant in black soil during July?"></textarea>
+
+              <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-2 block text-sm font-semibold text-slate-700" for="ai-location" data-i18n="aiLocationLabel">Location</label>
+                  <input id="ai-location" type="text" class="w-full rounded-2xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700 outline-none focus:border-primary" data-i18n-placeholder="aiLocationPlaceholder" placeholder="Guntur" />
+                </div>
+                <div>
+                  <label class="mb-2 block text-sm font-semibold text-slate-700" for="ai-soil" data-i18n="aiSoilLabel">Soil type</label>
+                  <select id="ai-soil" class="w-full rounded-2xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700 outline-none focus:border-primary">
+                    <option value="Black soil" data-i18n="aiSoilBlack">Black soil</option>
+                    <option value="Red soil" data-i18n="aiSoilRed">Red soil</option>
+                    <option value="Loamy soil" data-i18n="aiSoilLoam">Loamy soil</option>
+                    <option value="Clay soil" data-i18n="aiSoilClay">Clay soil</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-2 block text-sm font-semibold text-slate-700" for="ai-season" data-i18n="aiSeasonLabel">Season</label>
+                  <select id="ai-season" class="w-full rounded-2xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700 outline-none focus:border-primary">
+                    <option value="Kharif" data-i18n="aiSeasonKharif">Kharif</option>
+                    <option value="Rabi" data-i18n="aiSeasonRabi">Rabi</option>
+                    <option value="Summer" data-i18n="aiSeasonSummer">Summer</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="mb-2 block text-sm font-semibold text-slate-700" for="ai-size" data-i18n="aiFarmSizeLabel">Farm size</label>
+                  <input id="ai-size" type="text" class="w-full rounded-2xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700 outline-none focus:border-primary" data-i18n-placeholder="aiFarmSizePlaceholder" placeholder="5 acres" />
+                </div>
+              </div>
+
+              <button type="submit" class="mt-5 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700" data-i18n="aiButton">Get Recommendation</button>
+              <p class="mt-3 text-sm text-slate-500" data-i18n="aiExample">Example: Which crop should I plant in black soil during July?</p>
+            </form>
+          </div>
+
+          <div class="rounded-[2rem] bg-gradient-to-br from-emerald-50 via-white to-sky-50 p-6 shadow-soft">
+            <div class="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.24em] text-primary">
+              <i class="fa-solid fa-robot"></i>
+              <span data-i18n="aiOutputHeading">AI response</span>
+            </div>
+            <div id="ai-output" class="mt-5 rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm" aria-live="polite">
+              <p class="text-sm leading-7 text-slate-600" data-i18n="aiOutputPlaceholder">Your personalized recommendation will appear here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="resources" class="bg-cream/60 py-16 sm:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="text-center">
+            <p class="text-sm font-semibold uppercase tracking-[0.3em] text-primary" data-i18n="resourcesLabel">Resources</p>
+            <h2 class="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl" data-i18n="resourcesTitle">Helpful guides for healthy farming</h2>
+          </div>
+          <div class="mt-10 grid gap-6 md:grid-cols-3">
+            <article class="fade-in overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+              <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80" alt="Soil health" class="h-40 w-full object-cover" />
+              <div class="p-6">
+                <h3 class="text-lg font-semibold text-slate-900" data-i18n="resource1Title">Soil Health Tips</h3>
+                <p class="mt-2 text-sm text-slate-600" data-i18n="resource1Text">Learn simple ways to improve soil life and fertility before planting.</p>
+                <a href="#contact" class="mt-5 inline-flex rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-primary hover:text-primary" data-i18n="readMore">Read More</a>
+              </div>
+            </article>
+            <article class="fade-in overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+              <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80" alt="Government subsidy" class="h-40 w-full object-cover" />
+              <div class="p-6">
+                <h3 class="text-lg font-semibold text-slate-900" data-i18n="resource2Title">Government Subsidies</h3>
+                <p class="mt-2 text-sm text-slate-600" data-i18n="resource2Text">Find recent programs that can help reduce input cost and support your farm.</p>
+                <a href="#contact" class="mt-5 inline-flex rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-primary hover:text-primary" data-i18n="readMore">Read More</a>
+              </div>
+            </article>
+            <article class="fade-in overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+              <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80" alt="Pest control" class="h-40 w-full object-cover" />
+              <div class="p-6">
+                <h3 class="text-lg font-semibold text-slate-900" data-i18n="resource3Title">Pest Control Guides</h3>
+                <p class="mt-2 text-sm text-slate-600" data-i18n="resource3Text">Get practical advice to protect your crops with safe and simple steps.</p>
+                <a href="#contact" class="mt-5 inline-flex rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-primary hover:text-primary" data-i18n="readMore">Read More</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div class="rounded-[2rem] bg-gradient-to-r from-primary to-emerald-600 p-8 text-white shadow-soft sm:p-10 lg:p-14">
+          <div class="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-center">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-100" data-i18n="contactLabel">Contact & WhatsApp CTA</p>
+              <h2 class="mt-3 text-3xl font-bold sm:text-4xl" data-i18n="contactTitle">Need Farming Advice?</h2>
+              <p class="mt-4 max-w-2xl text-lg text-emerald-50" data-i18n="contactText">Talk to one of our agriculture experts for personalized guidance.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+              <a href="https://wa.me/919999999999" target="_blank" rel="noopener" class="rounded-full bg-white px-6 py-3 text-center font-semibold text-primary transition hover:scale-[1.01]" data-i18n="whatsappButton">💬 Talk to an Agri Expert on WhatsApp</a>
+              <a href="mailto:hello@greengrowfarms.com" class="rounded-full border border-white/70 px-6 py-3 text-center font-semibold text-white transition hover:bg-white/10" data-i18n="contactButton">📞 Contact Us</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-slate-900 py-10 text-slate-300">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
+        <div>
+          <h3 class="text-lg font-semibold text-white">GreenGrow Farms</h3>
+          <p class="mt-3 text-sm text-slate-400" data-i18n="footerAbout">Helping farmers grow smarter with helpful, practical advice.</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-white" data-i18n="footerContact">Contact</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="mailto:hello@greengrowfarms.com" class="hover:text-white">hello@greengrowfarms.com</a></li>
+            <li><a href="tel:+919999999999" class="hover:text-white">+91 99999 99999</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-white" data-i18n="footerLinks">Quick Links</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#home" class="hover:text-white" data-i18n="footerAboutLink">About</a></li>
+            <li><a href="#contact" class="hover:text-white" data-i18n="footerPrivacy">Privacy Policy</a></li>
+            <li><a href="#contact" class="hover:text-white" data-i18n="footerTerms">Terms & Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mx-auto mt-8 max-w-7xl border-t border-slate-800 px-4 pt-6 text-center text-sm text-slate-500 sm:px-6 lg:px-8">
+        <p data-i18n="copyright">© 2026 GreenGrow Farms. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      const translations = {
+        en: {
+          badge: 'AI-powered crop planning for modern farmers',
+          heroTitle: 'Plant Smarter. Earn More.',
+          heroText: 'Get personalized crop recommendations based on your soil type, weather, and market prices.',
+          ctaPrimary: 'Get My Crop Plan',
+          ctaSecondary: 'View Seasonal Crops',
+          trust1: 'Simple guidance',
+          trust2: 'Local weather ready',
+          trust3: 'Market-aware advice',
+          howLabel: 'How It Works',
+          howTitle: 'Three simple steps to better farming',
+          howText: 'Our recommendations are designed to be practical, easy to follow, and useful for real farm decisions.',
+          step1Title: 'Enter Your Location & Soil Type',
+          step1Text: 'Share your area and soil profile so the system can suggest the right crop choices.',
+          step2Title: 'Get AI Crop Suggestions',
+          step2Text: 'Receive crop options that fit the season, rainfall, and market demand.',
+          step3Title: 'Plant at the Right Time',
+          step3Text: 'Use timely advice to improve yield, lower risk, and plan better.',
+          cropLabel: 'Seasonal Crop Recommendations',
+          cropTitle: 'Best crops for this season',
+          cropLink: 'Need help choosing?',
+          riceDetails: 'Best planting month: June • Water: High • Profit: High',
+          riceWater: 'Water requirement: High',
+          riceProfit: 'Expected profit: Strong market demand',
+          riceSoil: 'Suitable soil: Clay loam',
+          wheatDetails: 'Best planting month: November • Water: Moderate • Profit: Stable',
+          wheatWater: 'Water requirement: Moderate',
+          wheatProfit: 'Expected profit: Consistent market value',
+          wheatSoil: 'Suitable soil: Loamy soil',
+          maizeDetails: 'Best planting month: July • Water: Moderate • Profit: Good',
+          maizeWater: 'Water requirement: Moderate',
+          maizeProfit: 'Expected profit: High demand in feed markets',
+          maizeSoil: 'Suitable soil: Well-drained loam',
+          learnMore: 'Learn More',
+          alertsLabel: 'Weather & Market Alerts',
+          alertsTitle: 'Live updates for better farm decisions',
+          alertRain: 'Upcoming rainfall alerts',
+          alertRainText: 'Heavy rain expected in 2 days. Prepare irrigation and drainage.',
+          alertPest: 'Pest warnings',
+          alertPestText: 'Watch for leaf caterpillars in the next week.',
+          alertPrices: 'Current market prices',
+          alertPricesText: 'Rice prices are trending up this week.',
+          alertTemp: 'Temperature forecast',
+          alertTempText: 'Warm mornings with mild evenings for the week.',
+          storiesLabel: 'Success Stories',
+          storiesTitle: 'Farmers growing with confidence',
+          story1: '“GreenGrow Farms helped me choose the right crop. My harvest increased by 30%, and I earned more profit.”',
+          story1Location: 'Kurnool, Andhra Pradesh',
+          story2: '“The recommendations were simple and clear. I planted the right crop at the right time.”',
+          story2Location: 'Warangal, Telangana',
+          aiLabel: 'AI Crop Assistant',
+          aiTitle: 'Ask GreenGrow AI',
+          aiText: 'Describe your farm conditions and get practical crop guidance in seconds.',
+          aiQuestionLabel: 'What would you like to ask?',
+          aiQuestionPlaceholder: 'Which crop should I plant in black soil during July?',
+          aiLocationLabel: 'Location',
+          aiLocationPlaceholder: 'Guntur',
+          aiSoilLabel: 'Soil type',
+          aiSoilBlack: 'Black soil',
+          aiSoilRed: 'Red soil',
+          aiSoilLoam: 'Loamy soil',
+          aiSoilClay: 'Clay soil',
+          aiSeasonLabel: 'Season',
+          aiSeasonKharif: 'Kharif',
+          aiSeasonRabi: 'Rabi',
+          aiSeasonSummer: 'Summer',
+          aiFarmSizeLabel: 'Farm size',
+          aiFarmSizePlaceholder: '5 acres',
+          aiButton: 'Get Recommendation',
+          aiExample: 'Example: Which crop should I plant in black soil during July?',
+          aiOutputHeading: 'AI response',
+          aiOutputPlaceholder: 'Your personalized recommendation will appear here.',
+          aiResultSummary: 'Based on {location}, {soil} soil, and {season} conditions, {crops} are strong options for your farm.',
+          aiResultCrops: 'Recommended crops',
+          aiResultProfit: 'Expected profit',
+          aiResultWater: 'Water requirement',
+          aiResultSowing: 'Best sowing time',
+          aiResultTips: 'Practical tips',
+          resourcesLabel: 'Resources',
+          resourcesTitle: 'Helpful guides for healthy farming',
+          resource1Title: 'Soil Health Tips',
+          resource1Text: 'Learn simple ways to improve soil life and fertility before planting.',
+          resource2Title: 'Government Subsidies',
+          resource2Text: 'Find recent programs that can help reduce input cost and support your farm.',
+          resource3Title: 'Pest Control Guides',
+          resource3Text: 'Get practical advice to protect your crops with safe and simple steps.',
+          readMore: 'Read More',
+          contactLabel: 'Contact & WhatsApp CTA',
+          contactTitle: 'Need Farming Advice?',
+          contactText: 'Talk to one of our agriculture experts for personalized guidance.',
+          whatsappButton: '💬 Talk to an Agri Expert on WhatsApp',
+          contactButton: '📞 Contact Us',
+          footerAbout: 'Helping farmers grow smarter with helpful, practical advice.',
+          footerContact: 'Contact',
+          footerLinks: 'Quick Links',
+          footerAboutLink: 'About',
+          footerPrivacy: 'Privacy Policy',
+          footerTerms: 'Terms & Conditions',
+          copyright: '© 2026 GreenGrow Farms. All rights reserved.'
+        },
+        hi: {
+          badge: 'आधुनिक किसानों के लिए AI-आधारित फसल योजना',
+          heroTitle: 'स्मार्ट तरीके से बोएँ. अधिक कमाएँ.',
+          heroText: 'आपकी मिट्टी, मौसम और बाजार कीमतों के आधार पर व्यक्तिगत फसल अनुशंसाएँ पाएं।',
+          ctaPrimary: 'मेरा फसल प्लान पाएँ',
+          ctaSecondary: 'सीज़न की फसलों को देखें',
+          trust1: 'सरल मार्गदर्शन',
+          trust2: 'स्थानीय मौसम तैयार',
+          trust3: 'बाजार-आधारित सलाह',
+          howLabel: 'यह कैसे काम करता है',
+          howTitle: 'बेहतर खेती के लिए तीन आसान कदम',
+          howText: 'हमारी अनुशंसाएँ व्यावहारिक, आसान और वास्तविक खेत निर्णयों के लिए उपयोगी हैं।',
+          step1Title: 'अपना स्थान और मिट्टी का प्रकार दर्ज करें',
+          step1Text: 'अपना क्षेत्र और मिट्टी की जानकारी साझा करें ताकि सिस्टम सही फसल विकल्प सुझा सके।',
+          step2Title: 'AI फसल अनुशंसाएँ पाएं',
+          step2Text: 'मौसम, वर्षा और बाजारDemand के अनुसार फसल विकल्प प्राप्त करें।',
+          step3Title: 'सही समय पर बोएँ',
+          step3Text: 'समय पर सलाह से उपज बढ़ाएँ, जोखिम कम करें और बेहतर योजना बनाएँ।',
+          cropLabel: 'सीज़न की फसल अनुशंसाएँ',
+          cropTitle: 'इस सीज़न की सबसे अच्छी फसलें',
+          cropLink: 'चुनने में मदद चाहिए?',
+          riceDetails: 'सबसे अच्छा बोने का महीना: जून • पानी: अधिक • लाभ: अधिक',
+          riceWater: 'पानी की आवश्यकता: अधिक',
+          riceProfit: 'अपेक्षित लाभ: मजबूत बाजार मांग',
+          riceSoil: 'उपयुक्त मिट्टी: चिकनी दोमट',
+          wheatDetails: 'सबसे अच्छा बोने का महीना: नवंबर • पानी: मध्यम • लाभ: स्थिर',
+          wheatWater: 'पानी की आवश्यकता: मध्यम',
+          wheatProfit: 'अपेक्षित लाभ: लगातार बाजार मूल्य',
+          wheatSoil: 'उपयुक्त मिट्टी: दोमट मिट्टी',
+          maizeDetails: 'सबसे अच्छा बोने का महीना: जुलाई • पानी: मध्यम • लाभ: अच्छा',
+          maizeWater: 'पानी की आवश्यकता: मध्यम',
+          maizeProfit: 'अपेक्षित लाभ: चारे के बाजार में अधिक मांग',
+          maizeSoil: 'उपयुक्त मिट्टी: अच्छा निकास वाली दोमट',
+          learnMore: 'और जानें',
+          alertsLabel: 'मौसम और बाजार अलर्ट',
+          alertsTitle: 'बेहतर खेती निर्णयों के लिए लाइव अपडेट',
+          alertRain: 'आने वाली वर्षा चेतावनी',
+          alertRainText: '2 दिनों में भारी वर्षा की उम्मीद है। सिंचाई और निकास तैयार रखें।',
+          alertPest: 'कीट चेतावनी',
+          alertPestText: 'अगले हफ्ते पत्तियों की caterpillars पर ध्यान दें।',
+          alertPrices: 'वर्तमान बाजार कीमतें',
+          alertPricesText: 'इस हफ्ते चावल की कीमतें बढ़ रही हैं।',
+          alertTemp: 'तापमान पूर्वानुमान',
+          alertTempText: 'इस हफ्ते सुबह गर्म और शामें हल्की रहेंगी।',
+          storiesLabel: 'सफलता की कहानियाँ',
+          storiesTitle: 'किसान आत्मविश्वास के साथ उग रहे हैं',
+          story1: '“GreenGrow Farms ने मुझे सही फसल चुनने में मदद की। मेरी उपज 30% बढ़ी और मुनाफा भी अधिक हुआ।”',
+          story1Location: 'कुर्नूल, आंध्र प्रदेश',
+          story2: '“सुझाव सरल और स्पष्ट थे। मैंने सही समय पर सही फसल बोई।”',
+          story2Location: 'वारंगल, तेलंगाना',
+          resourcesLabel: 'संसाधन',
+          resourcesTitle: 'स्वस्थ खेती के लिए उपयोगी मार्गदर्शिकाएँ',
+          resource1Title: 'मिट्टी स्वास्थ्य टिप्स',
+          resource1Text: 'रोपण से पहले मिट्टी की जीवन शक्ति और उर्वरता बढ़ाने के सरल तरीके सीखें।',
+          resource2Title: 'सरकारी सब्सिडी',
+          resource2Text: 'हाल के कार्यक्रम ढूंढें जो आपके खेत की लागत कम करने और सहायता देने में मदद कर सकते हैं।',
+          resource3Title: 'कीट नियंत्रण गाइड',
+          resource3Text: 'सुरक्षित और सरल कदमों से अपनी फसल की सुरक्षा के लिए व्यावहारिक सलाह पाएं।',
+          readMore: 'और पढ़ें',
+          contactLabel: 'संपर्क और WhatsApp CTA',
+          contactTitle: 'खेती की सलाह चाहिए?',
+          contactText: 'व्यक्तिगत मार्गदर्शन के लिए हमारे कृषि विशेषज्ञों में से एक से बात करें।',
+          whatsappButton: '💬 कृषि विशेषज्ञ से WhatsApp पर बात करें',
+          contactButton: '📞 हमसे संपर्क करें',
+          footerAbout: 'किसानों को सरल, व्यावहारिक सलाह के साथ smarter तरीके से उगने में मदद करना।',
+          footerContact: 'संपर्क',
+          footerLinks: 'त्वरित लिंक',
+          footerAboutLink: 'हमारे बारे में',
+          footerPrivacy: 'गोपनीयता नीति',
+          footerTerms: 'नियम एवं शर्तें',
+          copyright: '© 2026 GreenGrow Farms. सर्वाधिकार सुरक्षित।'
+        },
+        te: {
+          badge: 'ఆధునిక రైతుల కోసం AI ఆధారిత పంట ప్లానింగ్',
+          heroTitle: 'చాలా తెలివిగా విత్తండి. మరిన్ని సంపాదించండి.',
+          heroText: 'మీ మట్టి రకం, వాతావరణం మరియు మార్కెట్ ధరల ఆధారంగా వ్యక్తిగత పంట సిఫార్సులను పొందండి.',
+          ctaPrimary: 'నా పంట ప్రణాళికను పొందండి',
+          ctaSecondary: 'సీజన్ పంటలను వీక్షించండి',
+          trust1: 'సులభమైన మార్గదర్శకత్వం',
+          trust2: 'స్థానిక వాతావరణం సిద్ధంగా',
+          trust3: 'మార్కెట్ ఆధారిత సలహాలు',
+          howLabel: 'ఇది ఎలా పని చేస్తుంది',
+          howTitle: 'ఉత్తమ వ్యవసాయానికి మూడు సులభమైన దశలు',
+          howText: 'మా సిఫార్సులు ఆచరణీయంగా, సులభంగా మరియు వాస్తవమైన పొల నిర్ణయాలకు ఉపయోగపడతాయి.',
+          step1Title: 'మీ స్థానం మరియు మట్టి రకాన్ని నమోదు చేయండి',
+          step1Text: 'సరైన పంట ఎంపికలను సూచించడానికి మీ ప్రాంతం మరియు మట్టిని భాగస్వామ్యం చేయండి.',
+          step2Title: 'AI పంట సిఫార్సులను పొందండి',
+          step2Text: 'సీజన్, వర్షం మరియు మార్కెట్ డిమాండ్‌కు సరిపోయే పంట ఎంపికలను పొందండి.',
+          step3Title: 'సరైన సమయంలో విత్తండి',
+          step3Text: 'సమయోచిత సలహాల ద్వారా దిగుబడి పెంచండి, ప్రమాదం తగ్గించండి మరియు మెరుగైన ప్లానింగ్ని చేయండి.',
+          cropLabel: 'సీజన్ పంట సిఫార్సులు',
+          cropTitle: 'ఈ సీజన్ కోసం ఉత్తమ పంటలు',
+          cropLink: 'ఎంచుకోవడంలో సహాయం కావాలా?',
+          riceDetails: 'ఉత్తమ విత్తన నెల: జూన్ • నీరు: ఎక్కువ • లాభం: ఎక్కువ',
+          riceWater: 'నీటి అవసరం: ఎక్కువ',
+          riceProfit: 'ఊహించిన లాభం: బలమైన మార్కెట్ డిమాండ్',
+          riceSoil: 'అనుకూల మట్టి: క్లే లోం',
+          wheatDetails: 'ఉత్తమ విత్తన నెల: నవంబర్ • నీరు: మధ్యస్థం • లాభం: స్థిరంగా',
+          wheatWater: 'నీటి అవసరం: మధ్యస్థం',
+          wheatProfit: 'ఊహించిన లాభం: స్థిరమైన మార్కెట్ విలువ',
+          wheatSoil: 'అనుకూల మట్టి: లోమి మట్టి',
+          maizeDetails: 'ఉత్తమ విత్తన నెల: జూలై • నీరు: మధ్యస్థం • లాభం: మంచి',
+          maizeWater: 'నీటి అవసరం: మధ్యస్థం',
+          maizeProfit: 'ఊహించిన లాభం: ఫీడ్ మార్కెట్లలో ఎక్కువ డిమాండ్',
+          maizeSoil: 'అనుకూల మట్టి: ভাল డ్రెయిన్ చేసే లోం',
+          learnMore: 'మరింత తెలుసుకోండి',
+          alertsLabel: 'వాతావరణం మరియు మార్కెట్ అలర్ట్స్',
+          alertsTitle: 'ఉన్నతమైన వ్యవసాయ నిర్ణయాల కోసం లైవ్ అప్డేట్లు',
+          alertRain: 'ముందస్తు వర్ష సూచనలు',
+          alertRainText: '2 రోజుల్లో భారీ వర్షం ఉంటుంది. నీటిపారుదల మరియు డ్రైనేజీని సిద్ధంగా ఉంచండి.',
+          alertPest: 'కీటక హెచ్చరికలు',
+          alertPestText: 'మరుసటి వారం పత్ర కీటకాలను గమనించండి.',
+          alertPrices: 'ప్రస్తుత మార్కెట్ ధరలు',
+          alertPricesText: 'ఈ వారం బియ్యం ధరలు పెరుగుతున్నాయి.',
+          alertTemp: 'తాపమాన మెరుగుదల',
+          alertTempText: 'ఈ వారం తెల్లవారుజామున వేడిగా, సాయంత్రం మితంగా ఉంటుంది.',
+          storiesLabel: 'విజయ గాధలు',
+          storiesTitle: 'రైతులు నమ్మకంతో పెరుగుతున్నారు',
+          story1: '“GreenGrow Farms నాకు సరైన పంటను ఎంచుకోవడంలో సహాయం చేసింది. నా దిగుబడి 30% పెరిగింది మరియు నాకు మరిన్ని లాభం వచ్చింది.”',
+          story1Location: 'కర్నూల్, ఆంధ్రప్రదేశ్',
+          story2: '“సిఫార్సులు సులభంగా మరియు స్పష్టంగా ఉన్నాయి. నేను సరైన సమయంలో సరైన పంటను విత్తాను.”',
+          story2Location: 'వరంగల్, తెలంగాణ',
+          resourcesLabel: 'పనితీరు వనరులు',
+          resourcesTitle: 'ఆరోగ్యమైన వ్యవసాయానికి ఉపయోగకరమైన మార్గదర్శకాలు',
+          resource1Title: 'మట్టి ఆరోగ్య చిట్కాలు',
+          resource1Text: 'విత్తనం చేసే ముందు మట్టిని పెంచడానికి సులభమైన మార్గాలను తెలుసుకోండి.',
+          resource2Title: 'ప్రభుత్వ సబ్సిడీలు',
+          resource2Text: 'మీ పొల ఖర్చులను తగ్గించడానికి మరియు మద్దతు ఇవ్వడానికి ఇటీవలి కార్యక్రమాలను కనుగొనండి.',
+          resource3Title: 'కీటక నియంత్రణ మార్గదర్శకాలు',
+          resource3Text: 'భద్రతా మరియు సరళమైన దశలతో మీ పంటలను రక్షించడానికి ఆచరణీయ సలహాలు పొందండి.',
+          readMore: 'మరింత చదవండి',
+          contactLabel: 'సంప్రదింపు మరియు WhatsApp CTA',
+          contactTitle: 'వ్యవసాయ సలహా కావాలా?',
+          contactText: 'వ్యక్తిగత మార్గదర్శకత్వానికి మా వ్యవసాయ నిపుణులలో ఒకరితో మాట్లాడండి.',
+          whatsappButton: '💬 వ్యవసాయ నిపుణులతో WhatsAppలో మాట్లాడండి',
+          contactButton: '📞 మమ్మల్ని సంప్రదించండి',
+          footerAbout: 'రైతులకు సహాయకరమైన, ఆచరణీయ సలహాలతో మరింత తెలివిగా పెరగడానికి సహాయపడటం.',
+          footerContact: 'సంప్రదింపు',
+          footerLinks: 'త్వరిత లింకులు',
+          footerAboutLink: 'మా గురించి',
+          footerPrivacy: 'గోప్యతా విధానం',
+          footerTerms: 'నిబంధనలు మరియు షరతులు',
+          copyright: '© 2026 GreenGrow Farms. అన్ని హక్కులు రక్షించబడ్డాయి.'
+        }
+      };
+
+      const languageSwitcher = document.getElementById('language-switcher');
+      const elements = document.querySelectorAll('[data-i18n]');
+      const aiForm = document.getElementById('ai-form');
+      const aiQuestion = document.getElementById('ai-question');
+      const aiLocation = document.getElementById('ai-location');
+      const aiSoil = document.getElementById('ai-soil');
+      const aiSeason = document.getElementById('ai-season');
+      const aiSize = document.getElementById('ai-size');
+      const aiOutput = document.getElementById('ai-output');
+      let currentLang = 'en';
+
+      function renderAiRecommendation(question, location, soil, season, farmSize, lang) {
+        const dict = translations[lang] || translations.en;
+        const q = (question || '').toLowerCase();
+        const soilLower = (soil || '').toLowerCase();
+        const seasonLower = (season || '').toLowerCase();
+        const loc = location.trim() || 'your region';
+        const size = farmSize.trim() || 'your farm';
+
+        let crops = ['Cotton', 'Soybean'];
+        let profit = '₹60,000–₹75,000 per acre';
+        let water = 'Medium';
+        let sowTime = 'Early July';
+        let tips = ['Use timely weeding to reduce crop loss.', 'Apply compost before sowing for better soil health.'];
+
+        if (soilLower.includes('red')) {
+          crops = ['Wheat', 'Gram'];
+          profit = '₹45,000–₹60,000 per acre';
+          water = 'Low to medium';
+          sowTime = 'Mid November';
+          tips = ['Keep the field weed-free in the early growth stage.', 'Use a light irrigation schedule during dry spells.'];
+        } else if (soilLower.includes('loam') || soilLower.includes('loamy')) {
+          crops = ['Maize', 'Vegetables'];
+          profit = '₹50,000–₹70,000 per acre';
+          water = 'Medium';
+          sowTime = 'Late June';
+          tips = ['Rotate crops each season to protect soil fertility.', 'Check drainage after heavy rain.'];
+        } else if (soilLower.includes('clay')) {
+          crops = ['Rice', 'Sugarcane'];
+          profit = '₹55,000–₹72,000 per acre';
+          water = 'High';
+          sowTime = 'Early June';
+          tips = ['Plan drainage carefully to avoid waterlogging.', 'Use organic matter regularly for better soil structure.'];
+        }
+
+        if (seasonLower.includes('rabi') || q.includes('november') || q.includes('december')) {
+          crops = ['Wheat', 'Mustard'];
+          profit = '₹48,000–₹62,000 per acre';
+          water = 'Moderate';
+          sowTime = 'Late November';
+          tips = ['Protect young plants from sudden cold waves.', 'Use balanced fertilization for better growth.'];
+        }
+
+        if (q.includes('july') || q.includes('kharif')) {
+          sowTime = 'Early July';
+        }
+
+        const summary = dict.aiResultSummary
+          .replace('{location}', loc)
+          .replace('{soil}', soil || dict.aiSoilBlack)
+          .replace('{season}', season || dict.aiSeasonKharif)
+          .replace('{crops}', `${crops[0]} and ${crops[1]}`);
+
+        aiOutput.innerHTML = `
+          <div class="space-y-4">
+            <p class="text-sm leading-7 text-slate-700">${summary}</p>
+            <div class="rounded-2xl bg-emerald-50 p-4">
+              <p class="text-sm font-semibold text-slate-900">${dict.aiResultCrops}</p>
+              <ul class="mt-2 list-disc pl-5 text-sm text-slate-700">
+                <li>${crops[0]}</li>
+                <li>${crops[1]}</li>
+              </ul>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl bg-slate-50 p-4">
+                <p class="text-sm font-semibold text-slate-900">${dict.aiResultProfit}</p>
+                <p class="mt-1 text-sm text-slate-700">${profit}</p>
+              </div>
+              <div class="rounded-2xl bg-slate-50 p-4">
+                <p class="text-sm font-semibold text-slate-900">${dict.aiResultWater}</p>
+                <p class="mt-1 text-sm text-slate-700">${water}</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-sky-50 p-4">
+              <p class="text-sm font-semibold text-slate-900">${dict.aiResultSowing}</p>
+              <p class="mt-1 text-sm text-slate-700">${sowTime}</p>
+            </div>
+            <div class="rounded-2xl bg-amber-50 p-4">
+              <p class="text-sm font-semibold text-slate-900">${dict.aiResultTips}</p>
+              <ul class="mt-2 list-disc pl-5 text-sm text-slate-700">
+                ${tips.map((tip) => `<li>${tip}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      function applyTranslation(lang) {
+        currentLang = lang;
+        const dict = translations[lang] || translations.en;
+        elements.forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+          const placeholderKey = el.getAttribute('data-i18n-placeholder');
+          if (placeholderKey && dict[placeholderKey]) {
+            el.placeholder = dict[placeholderKey];
+          }
+        });
+
+        if (aiForm) {
+          const question = aiQuestion.value || '';
+          const location = aiLocation.value || '';
+          const soil = aiSoil.value || '';
+          const season = aiSeason.value || '';
+          const size = aiSize.value || '';
+          if (question || location || soil || season || size) {
+            renderAiRecommendation(question, location, soil, season, size, lang);
+          }
+        }
+      }
+
+      languageSwitcher.addEventListener('change', (event) => {
+        applyTranslation(event.target.value);
+      });
+
+      aiForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        renderAiRecommendation(aiQuestion.value, aiLocation.value, aiSoil.value, aiSeason.value, aiSize.value, currentLang);
+      });
+
+      document.addEventListener('scroll', () => {
+        document.querySelectorAll('.fade-in').forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 80) {
+            card.classList.add('visible');
+          }
+        });
+      });
+
+      window.addEventListener('load', () => {
+        applyTranslation('en');
+        document.querySelectorAll('.fade-in').forEach((card) => card.classList.add('visible'));
+      });
+    </script>
+  </body>
+</html>
